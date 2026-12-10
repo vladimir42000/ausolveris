@@ -1,23 +1,11 @@
 # AuSolveris
 
-## Capability Disclaimer
-AuSolveris currently provides geometry/readiness scaffolding and bounded sanity hooks.
-- It is not a validated BEM solver.
-- It does not yet implement a validated LEM driver/enclosure solver.
-- It does not compute SPL curves.
-- It does not compute impedance curves.
-- It does not compute validated frequency response.
-- It does not optimize loudspeaker designs.
-- Current acoustic outputs are limited to explicitly marked sanity/stub formulations.
+AuSolveris develops numerical acoustics and geometry tools for loudspeaker systems. The current development baseline includes bounded simulations of baffled round and rectangular horns driven by an electromechanical driver, with numerical checks on throat loading, mesh sensitivity and directivity on selected cases.
 
-## Capability Disclaimer
+## FreeCAD horn workflow
 
-AuSolveris currently provides geometry/readiness scaffolding and bounded sanity hooks.
+The [FreeCAD example](examples/freecad/README.md) shows how to export the enclosed **air volume**, specify STL units and cap orientation, load a driver model with lumped chamber volumes, and compute electrical input impedance and on-axis SPL. It includes a six-frequency fixture at 1 V RMS and 1 m and a tool to compare the sweep with measured data.
 
-- It is not a validated BEM solver.
-- It does not yet implement a validated LEM driver/enclosure solver.
-- It does not compute SPL curves.
-- It does not compute impedance curves.
-- It does not compute validated frequency response.
-- It does not optimize loudspeaker designs.
-- Current acoustic outputs are limited to explicitly marked sanity/stub formulations.
+The fixture uses rigid walls, planar port caps and an equivalent piston in an infinite baffle. Its reference curves and comparisons are numerical. Applying this model to real hardware requires a measured driver, known mounting and chamber conditions, mesh convergence over the frequency range of interest, and comparison with calibrated acoustic and electrical measurements.
+
+See the [voltage-driven horn benchmark notes](repo-docs-pack/docs/50-operations/voltage-driven-round-horn.md) for the numerical cases and their scope.
